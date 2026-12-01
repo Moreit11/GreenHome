@@ -1,4 +1,4 @@
-import * as ort from 'onnxruntime-web';
+import * as ort from 'onnxruntime-web/wasm';
 
 const MODEL_URL = '/models/greenhome_fp16.onnx';
 const META_URL = '/models/model_meta.json';
