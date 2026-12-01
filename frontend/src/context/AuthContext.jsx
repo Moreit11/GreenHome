@@ -37,6 +37,13 @@ export function AuthProvider({ children }) {
       }),
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
     signOut: () => supabase.auth.signOut(),
+    // Forgot password: Supabase emails a link that opens /reset-password
+    resetPassword: (email) =>
+      supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      }),
+    // Reset password: saves the new password for the user who opened the email link
+    updatePassword: (newPassword) => supabase.auth.updateUser({ password: newPassword }),
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

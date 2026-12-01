@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useLocation, useNavigate} from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate} from 'react-router-dom';
 import PrimaryButton from '../components/button';
 import {useAuth} from '../context/useAuth';
 
@@ -135,9 +135,9 @@ export default function Login() {
                 <span className="text-gray-600">Remember me</span>
               </label>
 
-              <a href="#forgot" className="font-semibold text-[#1E6B35] hover:underline">
+              <Link to="/forgot-password" className="font-semibold text-[#1E6B35] hover:underline">
                 Forgot password?
-              </a>
+              </Link>
             </div>
 
             {/* Submit Button */}
